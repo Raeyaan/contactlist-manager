@@ -18,11 +18,11 @@ namespace ContactList.Models
 
         [Required(ErrorMessage = "Please enter a phone number.")]
         [RegularExpression(@"^\d{3}(-\d{3})+$", ErrorMessage = "Phone number must contain only numbers with a dash (-) after every three numbers.")]
-        public string Phone { get; set; }
+        public string Phone { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Please enter a valid email address.")]
         [RegularExpression(@"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", ErrorMessage = "Invalid email address format.")]
-        public string Email { get; set; }
+        public string Email { get; set; } = string.Empty;
 
         [Range(1, int.MaxValue, ErrorMessage = "CategoryId must be greater than zero.")]
         public int CategoryId { get; set; } 

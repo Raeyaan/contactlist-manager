@@ -3,11 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ContactList.Models;
 
-namespace MovieList.Controllers
+namespace ContactList.Controllers
 {
     public class HomeController : Controller
     {
-        private ContactContext context { get; set; }
+        private readonly ContactContext context;
 
         public HomeController(ContactContext ctx)
         {
@@ -19,7 +19,7 @@ namespace MovieList.Controllers
             var contacts = context.Contacts
                 .Include(m => m.Category)
                 .OrderBy(m => m.FirstName)
-                .OrderBy(m => m.LastName)
+                .ThenBy(m => m.LastName)
                 .ToList();
             return View(contacts);
         }
